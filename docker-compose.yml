@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: akash-whatsapp-assistant
+    restart: always
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/akash_whatsapp_ai
+      - NODE_ENV=production
+    volumes:
+      - ./.wwebjs_auth:/usr/src/app/.wwebjs_auth
+      - ./logs:/usr/src/app/logs
+    depends_on:
+      - mongo
+
+  mongo:
+    image: mongo:6.0
+    container_name: akash-whatsapp-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:

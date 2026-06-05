@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akash WhatsApp AI Assistant - Admin Dashboard</title>
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-bg"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-logo">
+        <div class="logo-icon"><i class="fa-brands fa-whatsapp text-emerald"></i></div>
+        <div class="logo-text">
+          <h1>Akash's Assistant</h1>
+          <p>WhatsApp AI Agent Dashboard</p>
+        </div>
+      </div>
+      
+      <div class="header-controls">
+        <div class="connection-status-badge" id="conn-status-badge">
+          <span class="status-dot pulse"></span>
+          <span class="status-text" id="conn-status-text">Checking...</span>
+        </div>
+        
+        <div class="toggle-container">
+          <span class="toggle-label">RAG AI Mode</span>
+          <label class="switch">
+            <input type="checkbox" id="rag-enabled-toggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <div class="toggle-container">
+          <span class="toggle-label">Auto-Reply State</span>
+          <label class="switch">
+            <input type="checkbox" id="bot-enabled-toggle">
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid Layout -->
+    <main class="dashboard-grid">
+      
+      <!-- Stats Row -->
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-icon bg-violet-soft"><i class="fa-solid fa-paper-plane text-violet"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-messages">0</h3>
+            <p>Messages Processed</p>
+          </div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon bg-emerald-soft"><i class="fa-solid fa-address-book text-emerald"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-contacts">0</h3>
+            <p>Total Contacts</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-rose-soft"><i class="fa-solid fa-user-slash text-rose"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-blacklist">0</h3>
+            <p>Blacklisted Contacts</p>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon bg-blue-soft"><i class="fa-solid fa-robot text-blue"></i></div>
+          <div class="stat-info">
+            <h3 id="stat-status-text">Active</h3>
+            <p>Assistant Mode</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection / QR Panel -->
+      <section class="card qr-card" id="qr-panel" style="display: none;">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-qrcode"></i> WhatsApp Authentication</h2>
+        </div>
+        <div class="card-body qr-body">
+          <div class="qr-content-wrapper">
+            <div class="qr-placeholder" id="qr-loading">
+              <div class="spinner"></div>
+              <p>Initializing WhatsApp Service...</p>
+            </div>
+            <div class="qr-code-wrapper" id="qr-display" style="display: none;">
+              <img id="qr-image" src="" alt="WhatsApp QR Code">
+              <p class="qr-instructions">Scan this QR code with your WhatsApp app linked devices screen to authenticate the bot.</p>
+            </div>
+            <div class="qr-connected-success" id="qr-success" style="display: none;">
+              <div class="success-icon"><i class="fa-solid fa-circle-check text-emerald animate-bounce"></i></div>
+              <h3>Bot Connected!</h3>
+              <p>The assistant is listening for incoming chats.</p>
+              <button class="btn btn-rose mt-10" id="btn-disconnect-wa" style="margin-top: 15px;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Disconnect Bot</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Content Grid -->
+      <div class="content-row">
+        
+        <!-- Left Side: Management -->
+        <div class="management-column">
+          <!-- Blacklist Management -->
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-user-slash text-rose"></i> Blacklist Manager</h2>
+            </div>
+            <div class="card-body">
+              <form id="add-blacklist-form" class="inline-form">
+                <input type="text" id="blacklist-number" placeholder="Phone number (e.g. 919876543210)" required>
+                <button type="submit" class="btn btn-rose"><i class="fa-solid fa-plus"></i> Block</button>
+              </form>
+              <div class="list-wrapper">
+                <ul class="blacklist-ul" id="blacklist-list">
+                  <!-- Dynamic blacklist elements -->
+                  <li class="empty-list">No blacklisted contacts</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Knowledge Base Manager (RAG) -->
+          <div class="card mt-20">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-brain text-blue"></i> Knowledge Base Manager (RAG)</h2>
+            </div>
+            <div class="card-body">
+              <form id="add-knowledge-form" class="stacked-form">
+                <div class="form-group">
+                  <label for="knowledge-title">Title / Topic</label>
+                  <input type="text" id="knowledge-title" placeholder="e.g. Project Deadline" required>
+                </div>
+                <div class="form-group">
+                  <label for="knowledge-content">Document Passage / Fact Content</label>
+                  <textarea id="knowledge-content" rows="4" placeholder="e.g. Akash's final college project submission date is Monday, June 15th. The project is about vector databases." required></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                  <label for="rag-threshold-slider" style="display: flex; justify-content: space-between;">
+                    <span>Semantic Similarity Threshold</span>
+                    <span id="rag-threshold-val" style="font-weight: 600; color: var(--color-blue);">0.70</span>
+                  </label>
+                  <input type="range" id="rag-threshold-slider" min="0.4" max="0.9" step="0.05" value="0.7" style="width: 100%; accent-color: var(--color-blue); margin-top: 5px;">
+                </div>
+                <button type="submit" class="btn btn-blue" style="margin-top: 15px; width: 100%;"><i class="fa-solid fa-plus"></i> Add Document Chunk</button>
+              </form>
+
+              <div class="knowledge-list-wrapper mt-20" style="max-height: 250px; overflow-y: auto;">
+                <ul class="knowledge-ul" id="knowledge-list" style="list-style: none; padding: 0;">
+                  <li class="empty-list">No knowledge base items added</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Style Training Management -->
+          <div class="card mt-20">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-wand-magic-sparkles text-violet"></i> Style Training</h2>
+            </div>
+            <div class="card-body">
+              <form id="add-style-form" class="stacked-form">
+                <div class="form-group">
+                  <label for="style-contact">Contact ID (use 'default' for general context)</label>
+                  <input type="text" id="style-contact" value="default" placeholder="e.g. default or 919876543210@c.us" required>
+                </div>
+                <div class="form-group">
+                  <label for="style-incoming">Incoming Message Example</label>
+                  <input type="text" id="style-incoming" placeholder="e.g. kahan hai bhai?" required>
+                </div>
+                <div class="form-group">
+                  <label for="style-reply">Akash's Reply Style</label>
+                  <input type="text" id="style-reply" placeholder="e.g. Ghar pe hoon bro, bol kya hua?" required>
+                </div>
+                <button type="submit" class="btn btn-violet"><i class="fa-solid fa-floppy-disk"></i> Add Example</button>
+              </form>
+
+              <div class="style-list-wrapper">
+                <div class="style-table-container">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Contact</th>
+                        <th>User Message</th>
+                        <th>Akash's Reply</th>
+                        <th width="50">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="style-table-body">
+                      <!-- Dynamic style elements -->
+                      <tr>
+                        <td colspan="4" class="empty-list text-center">Loading training datasets...</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Recent Chats Logs -->
+        <div class="chats-column">
+          <div class="card chat-logs-card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-message text-emerald"></i> Recent Conversations</h2>
+              <button class="btn-refresh" id="btn-refresh-chats"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div class="card-body chat-logs-body">
+              <div class="chats-feed" id="chats-feed-container">
+                <!-- Dynamic chats list -->
+                <div class="empty-list text-center py-40">
+                  <i class="fa-regular fa-comments text-muted font-32"></i>
+                  <p class="mt-10">No recent auto-replies logged yet</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

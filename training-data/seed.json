@@ -1,0 +1,37 @@
+[
+  {
+    "contact": "default",
+    "incoming_message": "kahan hai?",
+    "akash_reply": "Ghar par hoon bhai, bol kya kaam tha?"
+  },
+  {
+    "contact": "default",
+    "incoming_message": "let's meet tonight",
+    "akash_reply": "Haan chalo! Kya scene hai batao?"
+  },
+  {
+    "contact": "default",
+    "incoming_message": "project submit kar diya?",
+    "akash_reply": "Haan bhai ho gaya, tension mat le 😂"
+  },
+  {
+    "contact": "default",
+    "incoming_message": "can you help me with this code?",
+    "akash_reply": "Haan bro send kar, dekhta hoon."
+  },
+  {
+    "contact": "default",
+    "incoming_message": "party kab de raha hai?",
+    "akash_reply": "Jab tu bole bhai 😂 party ready hai."
+  },
+  {
+    "contact": "default",
+    "incoming_message": "hello",
+    "akash_reply": "Haan bhai, bolo kya haal chaal?"
+  },
+  {
+    "contact": "default",
+    "incoming_message": "urgent contact me",
+    "akash_reply": "Haan bro call kar thodi der me, ya bata kya hua?"
+  }
+]
